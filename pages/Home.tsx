@@ -65,7 +65,7 @@ const Home: React.FC = () => {
             {MOCK_ARTICLES.map(article => (
               <Link key={article.id} to={article.link} className="group flex flex-col md:flex-row bg-gray-50 rounded-xl overflow-hidden hover:shadow-lg transition-all border border-gray-100">
                 <div className="w-full md:w-2/5 h-48 md:h-auto relative overflow-hidden">
-                  <img src={article.image} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={article.image} alt={article.title} className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${(article as any).imagePosition === 'top' ? 'object-top' : 'object-center'}`} />
                   <div className="absolute top-0 left-0 bg-secondary-500 text-white text-xs font-bold px-3 py-1 rounded-br-lg uppercase tracking-wide">
                     Em Destaque
                   </div>

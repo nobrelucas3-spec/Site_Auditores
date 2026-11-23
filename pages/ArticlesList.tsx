@@ -56,7 +56,7 @@ const ArticlesList: React.FC = () => {
                                 <img
                                     src={article.image}
                                     alt={article.title}
-                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    className={`w-full h-full object-cover hover:scale-105 transition-transform duration-500 ${(article as any).imagePosition === 'top' ? 'object-top' : 'object-center'}`}
                                 />
                             </div>
                             <div className="p-6 flex flex-col flex-grow">

@@ -1097,6 +1097,51 @@ export const MOCK_AUDITS = [
 
 export const MOCK_ARTICLES = [
   {
+    id: 'analise-tecnica-contas-publicas-garantia-democracia',
+    title: 'A análise técnica das contas públicas como garantia da democracia',
+    author: 'Roubier Muniz de Sousa',
+    date: '2026-11-23T12:00:00',
+    summary: 'O julgamento das contas governamentais compete ao Parlamento, mas a qualidade da decisão democrática exige o rigor, a independência e a transparência da análise técnica dos Tribunais de Contas.',
+    link: '/comunicacao/artigos/analise-tecnica-contas-publicas-garantia-democracia',
+    image: '/news/constituicao-federal-controle-externo.jpg',
+    imageUrl: '/news/constituicao-federal-controle-externo.jpg',
+    hideCoverInArticle: true,
+    category: 'Controle Externo & Opinião',
+    isPublic: true,
+    content: `
+      <div class="mb-8">
+        <img src="/news/constituicao-federal-controle-externo.jpg" alt="Constituição da República Federativa do Brasil" class="w-full h-auto rounded-xl shadow-lg border border-gray-100 cursor-zoom-in" />
+        <p class="text-xs text-gray-500 mt-2 italic text-center">Constituição da República Federativa do Brasil — arts. 70, 71 e 75 estabelecem as bases do sistema de controle externo.</p>
+      </div>
+
+      <p class="mb-5">No desenho institucional do Estado Democrático de Direito, a fiscalização das contas públicas não é uma formalidade burocrática nem um entrave à atividade política. É uma garantia fundamental da sociedade, concebida para assegurar que os recursos arrecadados dos cidadãos sejam administrados com legalidade, transparência, responsabilidade e eficiência. Quando se relativiza a importância da análise técnica dos Tribunais de Contas, não se enfraquece apenas uma instituição: compromete-se a qualidade das decisões sobre o patrimônio público e o próprio direito da população de conhecer a real situação fiscal e administrativa do Estado.</p>
+
+      <p class="mb-5">De tempos em tempos, ressurge uma interpretação equivocada sobre a natureza constitucional das Cortes de Contas, confundindo o conceito de órgão auxiliar com o de órgão subordinado. A Constituição Federal, em seus arts. 70, 71 e 75, estabelece as bases do sistema de controle externo, atribuindo ao Poder Legislativo seu exercício com o auxílio dos Tribunais de Contas. Essa relação, contudo, não estabelece subordinação hierárquica ou técnica. Ao contrário, pressupõe autonomia e independência para que as Cortes de Contas desempenhem sua missão constitucional com imparcialidade, rigor e fundamentação técnica, independentemente das conveniências políticas de ocasião.</p>
+
+      <p class="mb-5">A análise das contas anuais de um governo está longe de ser uma simples conferência de planilhas contábeis. Por trás de cada processo de prestação de contas existe uma instrução técnica complexa e minuciosa, conduzida por Auditores de Controle Externo concursados e especializados em diferentes áreas do conhecimento. Esse trabalho examina o cumprimento dos limites estabelecidos pela Lei de Responsabilidade Fiscal, a aplicação dos percentuais constitucionais mínimos em áreas essenciais como Saúde e Educação, a gestão orçamentária e financeira, o endividamento público, a situação previdenciária, a renúncia de receitas e a efetividade das políticas públicas. Tudo isso deve ocorrer sob a observância do devido processo legal, assegurando aos gestores o contraditório e a ampla defesa antes da formação das conclusões técnicas.</p>
+
+      <p class="mb-5">A recente tramitação, na Assembleia Legislativa de Pernambuco, de matérias relativas às contas governamentais antes da conclusão da apreciação técnica pelo Tribunal de Contas do Estado de Pernambuco suscita uma reflexão institucional que ultrapassa o episódio concreto: qual é o valor atribuído à análise especializada das contas públicas no processo democrático de responsabilização dos governantes? Não se questiona a competência constitucional do Parlamento para julgar as contas do Chefe do Executivo, mas a importância de que essa deliberação seja precedida, sempre que observados os parâmetros constitucionais aplicáveis, da manifestação técnica do órgão responsável por sua apreciação.</p>
+
+      <p class="mb-5">Não há, nem deve haver, antagonismo entre o rigor da auditoria e a soberania do Parlamento. A Constituição atribui ao Poder Legislativo a competência para o julgamento político das contas do Chefe do Executivo, enquanto reserva ao Tribunal de Contas a função especializada de apreciá-las e emitir parecer prévio. É necessário reconhecer que esse parecer possui natureza opinativa e não vincula o julgamento parlamentar, que pode legitimamente dele divergir. Entretanto, a autonomia para decidir não deve ser confundida com a possibilidade de prescindir da análise técnica que confere profundidade, consistência e transparência ao processo decisório. A divergência é legítima; a qualidade da decisão democrática exige informação qualificada, evidências e fundamentação.</p>
+
+      <p class="mb-5">O parecer prévio não é um documento destinado exclusivamente à relação institucional entre o Tribunal de Contas e a Assembleia Legislativa. É um instrumento de transparência e de accountability democrática, que oferece à sociedade elementos objetivos para compreender como os recursos públicos foram arrecadados, administrados e aplicados. Sua finalidade é qualificar o julgamento das contas, permitindo que parlamentares e cidadãos tenham acesso a uma avaliação independente, abrangente e tecnicamente fundamentada da gestão governamental.</p>
+
+      <p class="mb-5">Nesse ecossistema de freios e contrapesos, a valorização e o respeito às prerrogativas dos Auditores de Controle Externo constituem condição essencial para a manutenção de uma estrutura estatal independente, qualificada e capaz de fiscalizar a aplicação dos recursos públicos. Como integrantes de uma carreira típica de Estado, os Auditores não servem a governos, partidos ou interesses circunstanciais: servem à Constituição, às instituições democráticas e à sociedade. A qualidade da fiscalização depende diretamente da capacidade técnica, da autonomia, da estrutura de trabalho e da valorização desses profissionais.</p>
+
+      <p class="mb-5">A eventual naturalização de deliberações sobre contas públicas sem a devida consideração da instrução técnica produzida pelo órgão de controle pode criar precedentes institucionais preocupantes, enfraquecendo a cultura de responsabilidade fiscal, a transparência e a confiança da sociedade nas instituições. O fortalecimento do Estado Democrático de Direito exige maturidade institucional, diálogo permanente e respeito às competências constitucionais de cada Poder e órgão. Não se trata de estabelecer hierarquia entre instituições, mas de preservar a complementaridade de suas funções.</p>
+
+      <p class="mb-8">A Associação dos Auditores do Tribunal de Contas do Estado de Pernambuco reafirma seu compromisso com a independência técnica, a valorização dos profissionais do controle externo e a defesa intransigente do interesse público. O julgamento das contas governamentais deve ser um exercício de responsabilidade democrática, sustentado por informações qualificadas, evidências verificáveis e transparência. Afinal, a competência para julgar é do Parlamento; a responsabilidade de oferecer uma análise técnica independente é do Tribunal de Contas. Respeitar essa distinção é fortalecer as instituições, proteger o patrimônio público e assegurar à sociedade o direito de conhecer, com profundidade e credibilidade, a gestão dos recursos que lhe pertencem.</p>
+
+      <div class="mt-10 pt-6 border-t border-gray-200 flex items-center gap-4 bg-slate-50 p-5 rounded-xl">
+        <img src="/diretoria/roubier_muniz.png" alt="Roubier Muniz de Sousa" class="w-16 h-16 rounded-full object-cover object-top border-2 border-primary-700 shrink-0" />
+        <div>
+          <p class="font-sans font-bold text-slate-900 text-base leading-snug m-0">Roubier Muniz de Sousa</p>
+          <p class="font-sans text-sm text-gray-600 leading-snug mt-1 m-0">Presidente da Associação dos Auditores do Tribunal de Contas do Estado de Pernambuco</p>
+        </div>
+      </div>
+    `
+  },
+  {
     id: 'teto-remuneratorio-pe',
     title: 'A Unificação do Teto Remuneratório em Pernambuco',
     author: 'Lucas Nobre - Auditor de Controle Externo',

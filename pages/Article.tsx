@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { MOCK_NEWS, MOCK_ARTICLES } from '../constants';
 import { OLD_NEWS } from '../old_news';
@@ -10,6 +10,8 @@ const ALL_NEWS = [...MOCK_NEWS, ...MOCK_ARTICLES, ...OLD_NEWS];
 
 const Article: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  const isOpinionArticle = location.pathname.startsWith('/comunicacao/artigos');
   // Find news by ID or use the specific one if it matches the LOAUD context
   const news = ALL_NEWS.find(n => n.id === id);
 
@@ -31,15 +33,19 @@ const Article: React.FC = () => {
   if (!news) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-4">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">Notícia não encontrada</h2>
-        <Link to="/news" className="text-primary-600 hover:text-primary-800 font-medium hover:underline">
-          &larr; Voltar para notícias
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          {isOpinionArticle ? 'Artigo não encontrado' : 'Notícia não encontrada'}
+        </h2>
+        <Link to={isOpinionArticle ? '/comunicacao/artigos' : '/news'} className="text-primary-600 hover:text-primary-800 font-medium hover:underline">
+          &larr; {isOpinionArticle ? 'Voltar para artigos' : 'Voltar para notícias'}
         </Link>
       </div>
     );
   }
 
-  const fullUrl = `https://auditorestcepe.org.br/#/news/${news.id}`;
+  const fullUrl = `https://auditorestcepe.org.br/#/${isOpinionArticle ? 'comunicacao/artigos' : 'news'}/${news.id}`;
+  const plainText = (news.content || '').replace(/<[^>]+>/g, ' ').trim();
+  const readMinutes = Math.max(2, Math.ceil((plainText ? plainText.split(/\s+/).length : 400) / 200));
   const ogImageUrl = news.imageUrl.startsWith('http') 
     ? news.imageUrl 
     : `https://auditorestcepe.org.br${news.imageUrl}`;
@@ -113,9 +119,9 @@ const Article: React.FC = () => {
       {/* Breadcrumb / Back Navigation */}
       <div className="bg-white border-b border-gray-200 shadow-sm sticky top-[80px] z-40">
         <div className="container mx-auto px-4 py-3">
-          <Link to="/news" className="inline-flex items-center text-gray-500 hover:text-secondary-600 transition-colors text-sm font-medium group">
+          <Link to={isOpinionArticle ? '/comunicacao/artigos' : '/news'} className="inline-flex items-center text-gray-500 hover:text-secondary-600 transition-colors text-sm font-medium group">
             <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform" />
-            Voltar para Notícias
+            {isOpinionArticle ? 'Voltar para Artigos' : 'Voltar para Notícias'}
           </Link>
         </div>
       </div>
@@ -123,8 +129,11 @@ const Article: React.FC = () => {
       <article className="container mx-auto px-4 py-12 max-w-4xl">
         <header className="mb-10 text-center animate-fade-in">
           <div className="flex justify-center gap-2 mb-6">
-            <Link to={`/news?category=${news.category}`} className="bg-secondary-100 text-secondary-800 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase hover:bg-secondary-200 transition-colors">
-              {news.category}
+            <Link
+              to={isOpinionArticle ? '/comunicacao/artigos' : `/news?category=${(news as any).category || 'Institucional'}`}
+              className="bg-secondary-100 text-secondary-800 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase hover:bg-secondary-200 transition-colors"
+            >
+              {(news as any).category || (isOpinionArticle ? 'Artigo & Opinião' : 'Institucional')}
             </Link>
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight max-w-3xl mx-auto">
@@ -146,7 +155,7 @@ const Article: React.FC = () => {
             )}
             <div className="flex items-center gap-2">
               <span className="text-gray-400">|</span>
-              <span className="text-gray-500">3 min de leitura</span>
+              <span className="text-gray-500">{readMinutes} min de leitura</span>
             </div>
           </div>
         </header>
