@@ -155,6 +155,35 @@ export const MOCK_NEWS: NewsItem[] = [
     `
   },
   {
+    id: 'encontro-tecnico-antc-instrucao-processual-tce-pe',
+    title: 'Auditores de Controle Externo do TCE-PE debatem fase de instrução processual em encontro técnico com a ANTC',
+    summary: 'Promovido pela Associação em parceria com a entidade nacional, o evento reuniu membros da carreira para discutir delimitação, validade e regularidade na instrução dos processos de contas.',
+    date: '2026-12-15T12:00:00',
+    imageUrl: '/news/encontro-tecnico-antc-instrucao-processual.jpg',
+    category: NewsCategory.INSTITUCIONAL,
+    isHighlight: true,
+    hideCoverInArticle: true,
+    author: 'Auditores TCE-PE',
+    content: `
+      <div class="mb-8">
+        <img src="/news/encontro-tecnico-antc-instrucao-processual.jpg" alt="Encontro técnico sobre a fase de instrução processual na sede do TCE-PE" class="w-full h-auto rounded-xl shadow-lg border border-gray-100 cursor-zoom-in" />
+        <p class="text-xs text-gray-500 mt-2 italic text-center">Encontro técnico na sede do TCE-PE.</p>
+      </div>
+
+      <p class="mb-4">Os Auditores de Controle Externo do Tribunal de Contas do Estado de Pernambuco (TCE-PE) participaram, na manhã da terça-feira (15/12), de um Encontro Técnico voltado ao aprofundamento jurídico e procedimental da atuação fiscalizatória. Realizado na Sala de Reunião do 3º andar do Edifício Nilo Coelho, na sede do Tribunal, o evento teve como tema central “Fase de Instrução no processo de controle externo: delimitação e pressupostos de validade e regularidade”.</p>
+
+      <p class="mb-4">Promovida pela nossa Associação dos Auditores de Controle Externo do TCE-PE em parceria com a Associação Nacional dos Auditores de Controle Externo dos Tribunais de Contas do Brasil (ANTC), a iniciativa buscou fortalecer o diálogo técnico entre os membros da carreira sobre os limites, critérios de validade e requisitos de regularidade que estruturam a instrução processual.</p>
+
+      <p class="mb-4">Para o presidente da Associação, Roubier Muniz, promover espaços de qualificação técnica e integração com a entidade nacional é fundamental para assegurar a solidez do trabalho desempenhado pelos auditores pernambucanos:</p>
+
+      <blockquote class="my-6 p-6 bg-slate-50 border-l-4 border-primary-600 italic text-slate-800 rounded-r-lg">
+        "Quando fortalecemos o rigor técnico desde o início do processo, garantimos mais segurança jurídica para a atuação dos auditores e mais efetividade para as decisões do Tribunal. Essa parceria com a ANTC reafirma o compromisso da nossa Associação com a valorização e o aprimoramento contínuo da nossa carreira", destacou.
+      </blockquote>
+
+      <p class="mb-4">O debate foi conduzido por três lideranças nacionais da ANTC: a presidente da entidade, <strong class="text-slate-900">Thaisse Craveiro</strong>; o vice-presidente, <strong class="text-slate-900">Murillo Machado</strong>; e o presidente do Comitê Técnico de Direito Administrativo Sancionador (CTDAS), <strong class="text-slate-900">Ismar Viana</strong>.</p>
+    `
+  },
+  {
     id: 'posse-novos-auditores-tce-pe-2026',
     title: 'Associação celebra reforço no quadro técnico com novos auditores',
     summary: 'Entidade acompanhou a solenidade de posse no TCE-PE, acolheu os novos servidores e reafirmou o compromisso permanente com a valorização e o fortalecimento da carreira.',
