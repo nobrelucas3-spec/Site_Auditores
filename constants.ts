@@ -85,6 +85,76 @@ export const PARTNERS: PartnerLink[] = [
 
 export const MOCK_NEWS: NewsItem[] = [
   {
+    id: 'entrevista-thaisse-craveiro-presidenta-antc',
+    title: '“A independência do auditor é a garantia do cidadão de que o recurso público será bem aplicado”, afirma Thaisse Craveiro, presidenta da ANTC',
+    summary: 'Em entrevista à Associação dos Auditores de Controle Externo do TCE-PE, a dirigente nacional defende salvaguardas contra pressões políticas, exclusividade na instrução processual e destaca o pioneirismo de Pernambuco na luta associativa.',
+    date: '2026-12-19T12:00:00',
+    imageUrl: '/news/thaisse-craveiro-antc.jpg',
+    imagePosition: 'top',
+    category: NewsCategory.INSTITUCIONAL,
+    isHighlight: true,
+    hideCoverInArticle: true,
+    author: 'Auditores TCE-PE',
+    content: `
+      <div class="mb-8">
+        <img src="/news/thaisse-craveiro-antc.jpg" alt="Thaisse Craveiro, presidenta da ANTC, na Casa dos Auditores" class="w-full max-w-md mx-auto h-auto rounded-xl shadow-lg border border-gray-100 cursor-zoom-in" />
+        <p class="text-xs text-gray-500 mt-2 italic text-center">Thaisse Craveiro, presidenta da ANTC, durante visita à Casa dos Auditores.</p>
+      </div>
+
+      <p class="mb-4">A defesa das garantias e prerrogativas da carreira de auditor de controle externo é um dos pilares da atuação da Associação Nacional dos Auditores de Controle Externo dos Tribunais de Contas do Brasil (ANTC). Em visita e diálogo com os auditores do Tribunal de Contas de Pernambuco (TCE-PE), a presidenta da entidade, <strong class="text-slate-900">Thaisse Craveiro</strong>, abordou temas estratégicos que impactam diretamente o exercício da função pública e a sociedade.</p>
+
+      <p class="mb-4">Entre os pontos centrais, Thaisse detalhou a atuação da ANTC na construção de um parâmetro nacional de governança para proteger o auditor contra interferências políticas, a relevância da instrução processual conduzida exclusivamente por servidores concursados e os novos desafios trazidos pela fiscalização do Comitê Gestor do IBS na Reforma Tributária.</p>
+
+      <p class="mb-4">A dirigente também fez questão de ressaltar o papel histórico da Associação de Pernambuco como berço e referência para o associativismo nacional da categoria.</p>
+
+      <h3 class="text-xl font-bold text-primary-900 mt-8 mb-4">Confira a entrevista</h3>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Associação TCE-PE: Por que a fase de instrução processual nos Tribunais de Contas deve ser conduzida exclusivamente por auditores concursados?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> Somos uma instituição superior de auditoria e controle. Trabalhamos diretamente com os responsáveis pela administração da coisa pública que, ao prestarem contas, têm direito ao devido processo legal. No âmbito desse processo, precisamos assegurar que a condução seja feita por agentes legítimos. Os Tribunais de Contas exercem suas competências em três funções distintas: a de auditoria e instrução; a de Ministério Público de Contas (custos legis); e a de julgamento. A garantia do auditor concursado na fase de instrução resguarda tanto o gestor quanto a sociedade de que a produção de provas será conduzida por um agente legítimo, que ingressou por concurso público de nível superior, com independência funcional, sem vínculos político-partidários e com atribuições legais específicas para a coleta de evidências, instrução e emissão de conclusões técnicas.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">O que a ANTC tem feito para assegurar que o auditor trabalhe livre de pressões ou interferências políticas?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> A ANTC tem atuado na construção de um projeto mínimo nacional de governança, com mecanismos e salvaguardas institucionais que blindem essa atuação. Invariavelmente, o trabalho do auditor contraria fortes interesses políticos e econômicos. Por isso, precisamos de estruturas institucionais sólidas que protejam esse profissional, garantindo que ele conduza seus procedimentos e emita conclusões estritamente técnicas, sem sofrer interferências internas ou externas.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Por que os cargos de chefia e direção da área de fiscalização precisam ser ocupados privativamente por auditores de carreira?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> A lógica é simples: quem não possui competência legal para exercer determinada atribuição, muito menos possui legitimidade para coordená-la. O diretor ou coordenador da área de fiscalização é quem valida as matrizes, encerra a instrução e emite parecer sobre o posicionamento conclusivo da equipe. Portanto, a ocupação privativa por auditores de carreira é um requisito não apenas de legitimidade, mas de estrita regularidade e segurança jurídica. Quando você compromete a auditoria de controle externo, mata o controle social na raiz, exatamente onde ele nasce.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">A quem interessa fragilizar a independência técnica dos relatórios de auditoria?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> Essa é uma discussão que tem amadurecido nacionalmente sobre a importância de ambientes estruturados para o exercício das funções públicas. Ambientes fragilizados — sem salvaguardas institucionais e sem critérios robustos de governança — abrem espaço para desvirtuamentos e fissuras que não atendem ao interesse público. O que precisamos proteger, acima de tudo, é o patrimônio da sociedade.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Como o enfraquecimento da auditoria atinge diretamente o cidadão e os serviços públicos?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> Atinge frontalmente. Quando o Tribunal de Contas tem a sua auditoria comprometida, o controle morre na raiz. Abre-se margem para direcionamentos indevidos, perseguição de adversários, favorecimento de aliados ou foco em objetos de pouca relevância, enquanto grandes obras e áreas essenciais deixam de ser fiscalizadas. A sociedade muitas vezes confunde o Tribunal apenas com o órgão julgador, mas é o relatório do auditor que possui valor próprio, técnico e informativo, gerando insumos vitais para proteger os recursos públicos. Sem uma auditoria independente, o cidadão fica desprotegido.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Qual é o maior desafio atual na consolidação de um padrão nacional de atribuições para a carreira?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> O primeiro desafio é fazer a sociedade compreender que o auditor de controle externo é o guardião dos seus próprios interesses. O Estado arrecada tributos das famílias e essa receita precisa ser gerida com integridade. A sociedade será nossa maior aliada quando enxergar que o auditor é o olhar técnico e imparcial da população sobre os gastos públicos. O segundo desafio é enfrentar a ausência de interesse político em fortalecer a fiscalização, já que estruturas frágeis costumam ser mais convenientes para determinados grupos.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">O que muda no trabalho dos Tribunais de Contas com a fiscalização dos novos tributos da Reforma Tributária?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> Os Tribunais de Contas receberam uma competência de altíssima relevância e precisam fazer jus à confiança do legislador e da sociedade. A fiscalização do Comitê Gestor do IBS, expressamente confiada aos auditores de controle externo pela Lei Complementar nº 227, envolverá cifras na casa dos trilhões. Trata-se de um modelo econômico e tributário inédito, que causará forte impacto nas receitas municipais e estaduais e na repactuação de contratos públicos. Temos a responsabilidade de zelar pelo equilíbrio e pela higidez desse processo, garantindo que a transição ocorra sem sobressaltos ou descontinuidade das políticas públicas essenciais.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Como transformar a auditoria tradicional em uma fiscalização que realmente meça a entrega dos serviços públicos?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> O mandato constitucional dos Tribunais de Contas é amplo. O ponto central é escolher o instrumento de controle mais adequado para cada realidade: auditorias concomitantes, levantamentos, acompanhamentos ou asseguração da fidedignidade das contas públicas. Além disso, temos avançado nas avaliações de políticas públicas, processos robustos que permitem mensurar cientificamente se uma política governamental é, de fato, efetiva e se entrega resultados reais para a população.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Qual é o peso da atuação dos auditores do TCE-PE nas conquistas nacionais da categoria?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> A Associação dos Auditores de Pernambuco foi fundamental inclusive para a fundação da própria ANTC. Os colegas do TCE-PE já possuíam um histórico consolidado de organização em torno do interesse público e da carreira. A ANTC bebeu muito dessa fonte e dessa maturidade. Vários auditores pernambucanos são fundadores da nossa entidade nacional e continuam contribuindo com sua experiência para as novas gerações.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Você defende o compromisso de “entregar a carreira melhor do que a recebemos”. O que isso exige de cada auditor no cotidiano?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> Esse é um mantra que carregamos na ANTC e que vale para todo servidor público: temos uma responsabilidade geracional de aprimorar a instituição em benefício da sociedade. O associativismo nos leva a espaços onde a atuação funcional isolada não alcança, mas a força desse projeto depende de cada um. Como lembrava Francisco Gominho, ex-presidente da ANTC, ser auditor de controle externo é uma postura diária — na defesa da independência funcional, no rigor das conclusões e na ética profissional em cada fiscalização.</p>
+
+      <p class="mt-8 mb-3"><strong class="text-primary-900">Que recado você deixa para os auditores do TCE-PE sobre a participação ativa na vida associativa?</strong></p>
+
+      <p class="mb-4"><strong class="text-slate-900">Thaisse Craveiro:</strong> O recado é que esse projeto é estritamente coletivo. O fortalecimento do controle externo não pertence exclusivamente à ANTC ou à Associação de Pernambuco, mas a todos os auditores do Brasil. O corpo técnico do TCE-PE é extremamente qualificado e respeitado. É fundamental que os colegas participem dos debates, deem retaguarda às suas entidades e se posicionem ativamente. Para a ANTC, é motivo de imenso orgulho representar e caminhar ao lado dos auditores de controle externo de Pernambuco.</p>
+    `
+  },
+  {
     id: 'posse-novos-auditores-tce-pe-2026',
     title: 'Associação celebra reforço no quadro técnico com novos auditores',
     summary: 'Entidade acompanhou a solenidade de posse no TCE-PE, acolheu os novos servidores e reafirmou o compromisso permanente com a valorização e o fortalecimento da carreira.',
