@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { Trash2, Upload, FileText, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -46,7 +47,7 @@ const AdminDocuments: React.FC = () => {
             .order('created_at', { ascending: false });
 
         if (error) console.error('Error fetching docs:', error);
-        if (data) setDocuments(data);
+        if (data) setDocuments(await withSignedUrls(data));
         setLoading(false);
     };
 
@@ -284,7 +285,7 @@ const AdminDocuments: React.FC = () => {
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0 ml-4">
                                         <a
-                                            href={doc.file_url}
+                                            href={(doc as any).view_url || doc.file_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="p-2 text-gray-400 hover:text-primary-600 transition-colors"

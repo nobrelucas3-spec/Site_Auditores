@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../services/supabaseClient';
+import { withSignedUrls } from '../../services/documentUrls';
 import { Trash2, Upload, FileText, CheckCircle, AlertCircle, Loader, Search } from 'lucide-react';
 
 const DocumentsTab: React.FC = () => {
@@ -29,7 +30,7 @@ const DocumentsTab: React.FC = () => {
             .order('created_at', { ascending: false });
 
         if (error) console.error('Error fetching docs:', error);
-        if (data) setDocuments(data);
+        if (data) setDocuments(await withSignedUrls(data));
         setLoading(false);
     };
 
@@ -245,7 +246,7 @@ const DocumentsTab: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <a href={doc.file_url} target="_blank" rel="noopener noreferrer" className="p-2 text-gray-400 hover:text-primary-600"><FileText size={18}/></a>
+                                    <a href={(doc as any).view_url || doc.file_url} target="_blank" rel="noopener noreferrer" className="p-2 text-gray-400 hover:text-primary-600"><FileText size={18}/></a>
                                     <button onClick={() => handleDelete(doc.id, doc.file_url)} className="p-2 text-gray-400 hover:text-red-600"><Trash2 size={18}/></button>
                                 </div>
                             </div>
