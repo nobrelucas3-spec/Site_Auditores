@@ -86,7 +86,7 @@ export const PARTNERS: PartnerLink[] = [
 export const MOCK_NEWS: NewsItem[] = [
   {
     id: 'entrevista-thaisse-craveiro-presidenta-antc',
-    title: '“A independência do auditor é a garantia do cidadão de que o recurso público será bem aplicado”, afirma Thaisse Craveiro, presidenta da ANTC',
+    title: '“A independência do auditor é a garantia do cidadão de que o recurso público será bem aplicado”, afirma Thaisse Craveiro, presidente da ANTC',
     summary: 'Em entrevista à Associação dos Auditores de Controle Externo do TCE-PE, a dirigente nacional defende salvaguardas contra pressões políticas, exclusividade na instrução processual e destaca o pioneirismo de Pernambuco na luta associativa.',
     date: '2026-12-19T12:00:00',
     imageUrl: '/news/thaisse-craveiro-antc-capa.jpg',
@@ -97,11 +97,11 @@ export const MOCK_NEWS: NewsItem[] = [
     author: 'Auditores TCE-PE',
     content: `
       <div class="mb-8">
-        <img src="/news/thaisse-craveiro-antc.jpg" alt="Thaisse Craveiro, presidenta da ANTC, na Casa dos Auditores" class="w-full max-w-md mx-auto h-auto rounded-xl shadow-lg border border-gray-100 cursor-zoom-in" />
-        <p class="text-xs text-gray-500 mt-2 italic text-center">Thaisse Craveiro, presidenta da ANTC, durante visita à Casa dos Auditores.</p>
+        <img src="/news/thaisse-craveiro-antc.jpg" alt="Thaisse Craveiro, presidente da ANTC, na Casa dos Auditores" class="w-full max-w-md mx-auto h-auto rounded-xl shadow-lg border border-gray-100 cursor-zoom-in" />
+        <p class="text-xs text-gray-500 mt-2 italic text-center">Thaisse Craveiro, presidente da ANTC, durante visita à Casa dos Auditores.</p>
       </div>
 
-      <p class="mb-4">A defesa das garantias e prerrogativas da carreira de auditor de controle externo é um dos pilares da atuação da Associação Nacional dos Auditores de Controle Externo dos Tribunais de Contas do Brasil (ANTC). Em visita e diálogo com os auditores do Tribunal de Contas de Pernambuco (TCE-PE), a presidenta da entidade, <strong class="text-slate-900">Thaisse Craveiro</strong>, abordou temas estratégicos que impactam diretamente o exercício da função pública e a sociedade.</p>
+      <p class="mb-4">A defesa das garantias e prerrogativas da carreira de auditor de controle externo é um dos pilares da atuação da Associação Nacional dos Auditores de Controle Externo dos Tribunais de Contas do Brasil (ANTC). Em visita e diálogo com os auditores do Tribunal de Contas de Pernambuco (TCE-PE), a presidente da entidade, <strong class="text-slate-900">Thaisse Craveiro</strong>, abordou temas estratégicos que impactam diretamente o exercício da função pública e a sociedade.</p>
 
       <p class="mb-4">Entre os pontos centrais, Thaisse detalhou a atuação da ANTC na construção de um parâmetro nacional de governança para proteger o auditor contra interferências políticas, a relevância da instrução processual conduzida exclusivamente por servidores concursados e os novos desafios trazidos pela fiscalização do Comitê Gestor do IBS na Reforma Tributária.</p>
 
