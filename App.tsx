@@ -1,6 +1,7 @@
 import React from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { syncAddressBar } from './services/shareUrls';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -43,6 +44,7 @@ const ScrollToTop = () => {
 
   React.useEffect(() => {
     window.scrollTo(0, 0);
+    syncAddressBar(pathname);
   }, [pathname]);
 
   return null;
