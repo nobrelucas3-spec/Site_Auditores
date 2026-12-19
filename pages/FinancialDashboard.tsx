@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { useNavigate } from 'react-router-dom';
 import { FileText, TrendingUp, TrendingDown, DollarSign, PieChart, Lock, ArrowLeft, Loader2, Calendar } from 'lucide-react';
 import useInactivityTimer from '../hooks/useInactivityTimer';
@@ -100,7 +101,7 @@ const FinancialDashboard: React.FC = () => {
 
             if (docsData) {
                 const typedDocs = docsData as FinancialDocument[];
-                setDocuments(typedDocs);
+                setDocuments(await withSignedUrls(typedDocs));
                 // Auto-expand the most recent year if documents exist
                 if (typedDocs.length > 0) {
                     const uniqueYears = Array.from(new Set(typedDocs.map((d) => d.year))).sort((a, b) => Number(b) - Number(a));
@@ -461,7 +462,7 @@ const FinancialDashboard: React.FC = () => {
                                                                  </div>
                                                             </div>
                                                             <a
-                                                                href={doc.file_url}
+                                                                href={(doc as any).view_url || doc.file_url}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
                                                                 className="ml-4 px-3 py-1.5 bg-white border border-gray-200 text-gray-600 rounded-lg hover:bg-primary-50 hover:text-primary-600 hover:border-primary-100 transition-all text-xs font-bold flex items-center gap-1 shrink-0 shadow-sm"

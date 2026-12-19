@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, User, FileText, CreditCard, Award, Loader, Download, BookOpen, LayoutDashboard, Mail, Calendar, Hash, Info, Bell, ChevronRight, ListFilter, FileCheck2 } from 'lucide-react';
 import { MOCK_ANNOUNCEMENTS } from '../constants';
@@ -73,7 +74,7 @@ const MemberDashboard: React.FC = () => {
                     .order('created_at', { ascending: false })
                     .limit(5);
 
-                if (docs) setDocuments(docs);
+                if (docs) setDocuments(await withSignedUrls(docs));
             }
             setLoading(false);
         };
@@ -258,7 +259,7 @@ const MemberDashboard: React.FC = () => {
                                             <p className="text-xs text-gray-500">{doc.category} • {new Date(doc.created_at).toLocaleDateString()}</p>
                                         </div>
                                     </div>
-                                    <a href={doc.file_url} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-600 transition-colors"><Download size={18} /></a>
+                                    <a href={(doc as any).view_url || doc.file_url} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-600 transition-colors"><Download size={18} /></a>
                                 </div>
                             ))}
                         </div>

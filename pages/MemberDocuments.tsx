@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { FileText, Search, Download, Filter, ArrowLeft, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -25,7 +26,7 @@ const MemberDocuments: React.FC = () => {
         if (error) {
             console.error('Error fetching docs:', error);
         } else if (data) {
-            setDocuments(data);
+            setDocuments(await withSignedUrls(data));
             const cats = Array.from(new Set(data.map((d: any) => d.category))).filter(Boolean) as string[];
             setCategories(['Todas', ...cats]);
         }
@@ -118,7 +119,7 @@ const MemberDocuments: React.FC = () => {
                                         </div>
                                     </div>
                                     <a 
-                                        href={doc.file_url} 
+                                        href={(doc as any).view_url || doc.file_url} 
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         className="p-3 bg-slate-100 text-slate-500 rounded-full hover:bg-primary-600 hover:text-white transition-all shadow-sm"

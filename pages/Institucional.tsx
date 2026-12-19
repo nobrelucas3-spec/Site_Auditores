@@ -1,5 +1,6 @@
 import React from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { BOARD_MEMBERS, FISCAL_COUNCIL_ASSOCIATION, FISCAL_COUNCIL_SYNDICATE } from '../constants';
 import { FileText, Award, Users, Target, Eye, Heart, Scale, CheckCircle } from 'lucide-react';
 
@@ -131,7 +132,7 @@ const Institucional: React.FC<InstitucionalProps> = ({ type }) => {
                 console.error('Error fetching documents:', error);
               }
 
-              if (data) setDocuments(data);
+              if (data) setDocuments(await withSignedUrls(data));
             } catch (err) {
               console.error('Unexpected error:', err);
             } finally {
@@ -163,7 +164,7 @@ const Institucional: React.FC<InstitucionalProps> = ({ type }) => {
                         <p className="text-sm text-gray-500">{doc.description || 'Documento oficial'}</p>
                       </div>
                       <a
-                        href={doc.file_url}
+                        href={(doc as any).view_url || doc.file_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-semibold flex items-center gap-2 transition-colors"

@@ -84,10 +84,10 @@ const ApplicationsTab: React.FC = () => {
 
     const handleApprove = async (app: Application) => {
         const cleanName = app.full_name.trim();
-        const isSigned = Boolean(app.signature_metadata?.verified);
+        const isSigned = Boolean(app.signed_pdf_url);
 
         const confirmMessage = isSigned
-            ? `Deseja aprovar a filiação de ${cleanName}? (Assinatura Gov.br verificada)`
+            ? `O candidato ${cleanName} enviou o PDF assinado. Confira a assinatura no validador do ITI (validar.iti.gov.br) antes de aprovar. Deseja aprovar a filiação?`
             : `Esta solicitação de ${cleanName} ainda não possui o PDF assinado pelo Gov.br anexado no sistema. Deseja aprovar mesmo assim?`;
 
         if (!window.confirm(confirmMessage)) return;
@@ -287,6 +287,7 @@ const ApplicationsTab: React.FC = () => {
                             <tbody className="divide-y text-sm">
                                 {filteredApps.map(app => {
                                     const hasVerifiedGovBr = Boolean(app.signature_metadata?.verified && app.signed_pdf_url);
+                                    const hasSignedPdf = Boolean(app.signed_pdf_url);
                                     return (
                                         <tr key={app.id} className="hover:bg-gray-50">
                                             <td className="px-6 py-4">
@@ -307,6 +308,15 @@ const ApplicationsTab: React.FC = () => {
                                                             {app.signature_metadata?.signerName}
                                                         </div>
                                                     </div>
+                                                ) : hasSignedPdf ? (
+                                                    <div className="space-y-1">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">
+                                                            <FileCheck2 size={12} /> PDF enviado: conferir assinatura
+                                                        </span>
+                                                        <div className="text-[11px] text-gray-500">
+                                                            {app.signature_metadata?.signerName}
+                                                        </div>
+                                                    </div>
                                                 ) : (
                                                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">
                                                         <Clock size={12} /> Pendente de assinatura
@@ -314,7 +324,7 @@ const ApplicationsTab: React.FC = () => {
                                                 )}
                                             </td>
                                             <td className="px-6 py-4 text-right space-x-3 whitespace-nowrap">
-                                                {hasVerifiedGovBr && app.signed_pdf_url && (
+                                                {hasSignedPdf && app.signed_pdf_url && (
                                                     <button
                                                         type="button"
                                                         onClick={() => openOrDownloadPdfUrl(app.signed_pdf_url!, app.signed_pdf_name || buildFichaFileName(app.full_name))}

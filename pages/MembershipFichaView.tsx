@@ -28,6 +28,7 @@ import { validateGovBrSignedPdf } from '../services/govBrSignatureValidator';
 
 interface SignatureMetadata {
     verified: boolean;
+    browser_check?: boolean;
     signerName: string;
     signerCpfMasked?: string;
     issuer: string;
@@ -311,7 +312,8 @@ const MembershipFichaView: React.FC = () => {
         }
 
         // Impede substituição por não-admins após validação ou aprovação
-        const alreadyVerified = Boolean(data.signed_pdf_url && data.signature_metadata?.verified);
+        // O candidato envia o PDF uma vez; a validação final da assinatura é da Diretoria.
+        const alreadyVerified = Boolean(data.signed_pdf_url);
         if (!isAdmin && (alreadyVerified || (data.status && data.status !== 'Pendente'))) {
             setUploadError('Esta solicitação já possui documento validado ou já foi analisada pela Diretoria.');
             return;
@@ -385,7 +387,7 @@ const MembershipFichaView: React.FC = () => {
             setLocalSignedBlobUrl(URL.createObjectURL(file));
             setData((prev) => (prev ? { ...prev, ...updatedRecord } : updatedRecord));
             setShowReplaceUpload(false);
-            setUploadSuccessMsg('Ficha assinada verificada e salva com sucesso! Sua solicitação aguarda a aprovação final da Diretoria.');
+            setUploadSuccessMsg('Ficha assinada enviada com sucesso! A Diretoria vai conferir a assinatura e aprovar sua solicitação.');
         } catch (err: any) {
             console.error(err);
             setUploadError(err.message || 'Erro ao processar a ficha assinada. Tente novamente.');
@@ -521,7 +523,7 @@ const MembershipFichaView: React.FC = () => {
     }
 
     const docDate = getDocumentDate(data.created_at);
-    const hasSignedPdf = Boolean(data.signed_pdf_url && data.signature_metadata?.verified);
+    const hasSignedPdf = Boolean(data.signed_pdf_url);
     const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
     const canUploadOrReplace = isAdmin || (!hasSignedPdf && (!data.status || data.status === 'Pendente'));
 
@@ -802,7 +804,7 @@ const MembershipFichaView: React.FC = () => {
                                 <p className="text-xs sm:text-sm font-medium">Recife - PE, {docDate.day} de {docDate.month} de {docDate.year}</p>
                             </div>
                             <div className="text-center w-full sm:w-72 print:w-72">
-                                {data.signature_metadata?.verified && (
+                                {data.signed_pdf_url && data.signature_metadata?.issuer && (
                                     <p className="text-[9px] font-sans font-bold text-emerald-800 uppercase mb-1.5 tracking-tight">
                                         Assinado digitalmente via {data.signature_metadata.issuer}
                                     </p>

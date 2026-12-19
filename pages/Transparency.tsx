@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { withSignedUrls } from '../services/documentUrls';
 import { FileBarChart, Download, Eye, TrendingUp, TrendingDown, DollarSign, FileText } from 'lucide-react';
 
 const Transparency: React.FC = () => {
@@ -72,7 +73,7 @@ const Transparency: React.FC = () => {
         .eq('year', year)
         .order('created_at', { ascending: false });
 
-      if (docs) setDocuments(docs);
+      if (docs) setDocuments(await withSignedUrls(docs));
 
       setLoading(false);
     };
@@ -158,7 +159,7 @@ const Transparency: React.FC = () => {
                   </div>
                   <div className="flex gap-2">
                     <a
-                      href={doc.file_url}
+                      href={(doc as any).view_url || doc.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded text-gray-700 font-medium hover:bg-white hover:border-primary-500 hover:text-primary-600 transition-colors"
